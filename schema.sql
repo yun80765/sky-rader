@@ -90,6 +90,10 @@ INSERT INTO system_settings (key, value) VALUES
 ('cron_secret', 'super-secret-cron-token-12345')
 ON CONFLICT (key) DO NOTHING;
 
+INSERT INTO system_settings (key, value) VALUES
+('access_password', '')
+ON CONFLICT (key) DO NOTHING;
+
 -- ====================================================================
 -- RLS (資料列安全防護) 設定
 -- 由於這是個人開發的私有專案，為避免前端直接讀寫（透過 Anon key）時被 Supabase 預設的 RLS 原則擋下，

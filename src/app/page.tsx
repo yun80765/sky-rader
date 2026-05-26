@@ -75,6 +75,7 @@ export default function Dashboard() {
   const [telegramChatId, setTelegramChatId] = useState('')
   const [lineToken, setLineToken] = useState('')
   const [cronSecret, setCronSecret] = useState('super-secret-cron-token-12345')
+  const [accessPassword, setAccessPassword] = useState('')
   const [saveSuccess, setSaveSuccess] = useState(false)
   const [testingNotification, setTestingNotification] = useState(false)
 
@@ -127,6 +128,7 @@ export default function Dashboard() {
           else if (setting.key === 'telegram_chat_id') setTelegramChatId(setting.value)
           else if (setting.key === 'line_token') setLineToken(setting.value)
           else if (setting.key === 'cron_secret') setCronSecret(setting.value)
+          else if (setting.key === 'access_password') setAccessPassword(setting.value)
         })
       }
     } catch (err: any) {
@@ -145,7 +147,8 @@ export default function Dashboard() {
         { key: 'telegram_token', value: telegramToken },
         { key: 'telegram_chat_id', value: telegramChatId },
         { key: 'line_token', value: lineToken },
-        { key: 'cron_secret', value: cronSecret }
+        { key: 'cron_secret', value: cronSecret },
+        { key: 'access_password', value: accessPassword }
       ]
 
       const { error } = await supabase
@@ -919,6 +922,23 @@ export default function Dashboard() {
               placeholder="請填入您的自訂 Cron 金鑰..."
               value={cronSecret}
               onChange={(e) => setCronSecret(e.target.value)}
+              className="px-4 py-2.5 bg-slate-950 border border-slate-800 focus:border-indigo-500 rounded-xl text-sm text-slate-200 outline-none transition-colors"
+            />
+          </div>
+
+          {/* Access Password */}
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-slate-300 uppercase tracking-widest flex items-center justify-between">
+              <span>首頁鎖防護密碼 (Access Password)</span>
+              <span className="text-[10px] text-slate-500 font-normal">
+                設定後將啟動首頁鎖。若留空則僅使用環境變數（或不鎖定）
+              </span>
+            </label>
+            <input 
+              type="password"
+              placeholder="留空代表不使用首頁鎖，任何人皆可存取..."
+              value={accessPassword}
+              onChange={(e) => setAccessPassword(e.target.value)}
               className="px-4 py-2.5 bg-slate-950 border border-slate-800 focus:border-indigo-500 rounded-xl text-sm text-slate-200 outline-none transition-colors"
             />
           </div>
